@@ -1,9 +1,18 @@
 def sum_display(pkt):
     eth = pkt["ethernet"]
+    ip_v4 = pkt["IPv4"]
 
-    src = eth["src_mac"]
-    dst = eth["dst_mac"]
+    src_mac = eth["src_mac"]
+    dst_mac = eth["dst_mac"]
     proto_no = eth["eth_type"]
     proto = eth["ethertype_name"]
 
-    print(f"Ethernet :{src} -> {dst} / protocol -> {proto_no:04x};{proto}")
+    print(f"Ethernet :{src_mac} -> {dst_mac} / protocol -> {proto_no:04x};{proto}")
+
+    if ip_v4:
+        src_ip = ip_v4["src_ip"]
+        dst_ip = ip_v4["dst_ip"]
+        proto_num = ip_v4["protocol"]
+        print(f"IPv4 :{src_ip} -> {dst_ip} / protocol -> {proto_num:04x}")
+
+    print("========================================================\n")
