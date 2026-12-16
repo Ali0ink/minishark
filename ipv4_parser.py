@@ -1,11 +1,28 @@
 import struct
+from typing import TypedDict
 
+
+class IPv4(TypedDict):
+    version : int
+    ihl : int
+    header_len : int
+    dscp : int
+    total_len : int
+    id : int
+    flags : int
+    frag_offset : int
+    ttl : int
+    protocol : int
+    ip_checksum : int
+    src_ip : str
+    dst_ip : str 
+    ip_payload : bytes
 
 def ip_str(byte:bytes) -> str:
     return ".".join(str(x) for x in byte)
 
 
-def ipv4_parser(buf:bytes):
+def ipv4_parser(buf:bytes) -> IPv4:
 
     ip4_format = "!BBHHHBBH4s4s"
 
@@ -31,7 +48,7 @@ def ipv4_parser(buf:bytes):
         "version" : version,
         "ihl" : ihl,
         "header_len" : header_len,
-        "DSCP" : dscp,
+        "dscp" : dscp,
         "total_len" : total_len,
         "id" : ident,
         "flags": flags,
