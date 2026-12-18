@@ -7,16 +7,15 @@ from ARP_parser import arp_parser
 
 def parser(raw):
 
-
-
+    eth_header_len = 14
     eth = eth_parser(raw)
-    after_ethernet = raw[14:]
+    after_ethernet = raw[eth_header_len:]
     ip_header = None
     arp = None
-    
-    if eth["ethertype_name"] == "IPv4":
+
+    if eth["eth_type"] == 0x0800:
         ip_header = ipv4_parser(after_ethernet)
-    if eth["ethertype_name"] == "ARP":
+    if eth["eth_type"] == 0x0806:
         arp = arp_parser(after_ethernet)
 
     return{

@@ -2,6 +2,13 @@ import struct
 from typing import TypedDict
 
 
+PROTO_NAMES = {
+    1: "ICMP",
+    6: "TCP",
+    17: "UDP"
+}
+
+
 class IPv4(TypedDict):
     version : int
     ihl : int
@@ -17,6 +24,8 @@ class IPv4(TypedDict):
     src_ip : str
     dst_ip : str 
     ip_payload : bytes
+    proto_name : str
+
 
 def ip_str(byte:bytes) -> str:
     return ".".join(str(x) for x in byte)
@@ -58,5 +67,6 @@ def ipv4_parser(buf:bytes) -> IPv4:
         "ip_checksum" : checksum,
         "src_ip" : ip_str(src),
         "dst_ip" : ip_str(dst),
-        "ip_payload" : ip_payload
+        "ip_payload" : ip_payload,
+        "proto_name": PROTO_NAMES.get(protocol, f"Unknown({protocol})")
     }

@@ -8,13 +8,14 @@ def sum_display(pkt):
     proto_no = eth["eth_type"]
     proto = eth["ethertype_name"]
 
-    print(f"Ethernet :{src_mac} -> {dst_mac} / protocol -> {proto_no:04x};{proto}")
+    print(f"Ethernet :{src_mac} -> {dst_mac} / protocol -> {proto_no:04x} ({proto})")
 
     if ip_v4:
         src_ip = ip_v4["src_ip"]
         dst_ip = ip_v4["dst_ip"]
         proto_num = ip_v4["protocol"]
-        print(f"IPv4 :{src_ip} -> {dst_ip} / protocol -> {proto_num:04x}")
+        proto_name = ip_v4["proto_name"]
+        print(f"IPv4 :{src_ip} -> {dst_ip} / protocol -> {proto_num:04x} ({proto_name})")
 
 
     if arp:
@@ -26,4 +27,3 @@ def sum_display(pkt):
         print(f"ARP : op = {op} {src_mac} + {src_ip} -> {dst_mac} + {dst_ip}")
 
     print("=======================================================\n")
-    

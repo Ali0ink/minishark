@@ -9,11 +9,11 @@ ETHERTYPE = {
     0x8100: "VLAN"
 }
 
-class EthernetHeader:
-    dst_mac = str
-    src_mac = str
-    eth_type = int
-    ethertype_name = str
+class EthernetHeader(TypedDict):
+    dst_mac : str
+    src_mac : str
+    eth_type : int
+    ethertype_name : str
 
 def eth_string(byte: bytes)-> str:
     return ":".join(f"{x:02x}" for  x in byte)
