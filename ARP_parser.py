@@ -25,3 +25,4 @@ def arp_parser(buf: bytes) -> int:
         "dst_mac" : arp_mac_str(dst_mac),
         "dst_ip" : arp_ip_str(dst_ip)
     }
+

@@ -13,6 +13,7 @@ def parser(raw):
     after_ethernet = raw[14:]
     ip_header = None
     arp = None
+    
     if eth["ethertype_name"] == "IPv4":
         ip_header = ipv4_parser(after_ethernet)
     if eth["ethertype_name"] == "ARP":
