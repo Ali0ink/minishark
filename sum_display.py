@@ -3,6 +3,7 @@ def sum_display(pkt):
     ip_v4 = pkt["IPv4"]
     arp = pkt["arp"]
     tcp = pkt["TCP"]
+    udp = pkt["UDP"]
 
     src_mac = eth["src_mac"]
     dst_mac = eth["dst_mac"]
@@ -27,6 +28,13 @@ def sum_display(pkt):
             print(f"TCP :{src_port} -> {dst_port} / len = {hdr_len} / Flags = {flags}")
             print(f"TCP payload : {payload}")
 
+        elif udp:
+            src_port = udp["src_port"]
+            dst_port = udp["dst_port"]
+            length = udp["length"]
+            payload = udp["payload"]
+            print(f"UDP :{src_port} -> {dst_port} / len = {length}")
+            print(f"UDP payload : {payload}")
 
     if arp:
         op = arp["op"]
