@@ -1,9 +1,10 @@
 def sum_display(pkt):
-    eth = pkt["ethernet"]
-    ip_v4 = pkt["IPv4"]
-    arp = pkt["arp"]
-    tcp = pkt["TCP"]
-    udp = pkt["UDP"]
+    eth = pkt.get("ethernet")
+    ip_v4 = pkt.get("IPv4")
+    arp = pkt.get("arp")
+    tcp = pkt.get("TCP")
+    udp = pkt.get("UDP")
+    icmp = pkt.get("ICMP")
 
     src_mac = eth["src_mac"]
     dst_mac = eth["dst_mac"]
@@ -35,6 +36,12 @@ def sum_display(pkt):
             payload = udp["payload"]
             print(f"UDP :{src_port} -> {dst_port} / len = {length}")
             print(f"UDP payload : {payload}")
+
+        elif icmp:
+            t_type = icmp["t_type"]
+            code = icmp["code"]
+            type_name = icmp["type_name"]
+            print(f"ICMP :type = {t_type} ({type_name}) / code = ({code})")
 
     if arp:
         op = arp["op"]
