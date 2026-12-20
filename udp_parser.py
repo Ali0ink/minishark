@@ -19,7 +19,10 @@ def udp_parser(buf:bytes) -> UDPHeader:
 
     src_port, dst_port, length, checksum = struct.unpack(udp_format, buf[:8])
 
-    payload = buf[8:]
+    if len(buf) < length:
+        raise ValueError(f"Buffer shorter than UDP length ({length})")
+    
+    payload = buf[8:length]
 
     return {
         "src_port" : src_port,

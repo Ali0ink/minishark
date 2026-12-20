@@ -3,12 +3,12 @@ from typing import TypedDict
 
 
 ICMP_TYPE_NAME = {
-    0 : "Eco Reply",
-    3 : "Destination unreachable",
+    0 : "Echo Reply",
+    3 : "Destination Unreachable",
     4 : "Source Quench",
     5 : "Redirect Message",
     8 : "Echo Request",
-    11 : " Time Exceeded",
+    11 : "Time Exceeded",
     12 : "Bad IP header"
 
 }
